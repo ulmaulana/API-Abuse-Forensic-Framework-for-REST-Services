@@ -1,0 +1,247 @@
+# =====================================================================
+# .gitignore - Framework Deteksi API Abuse
+# Project: Pengembangan Framework Forensik API Abuse pada REST Service
+# Stack: Python 3.11+ (pandas/sklearn/xgboost) + Vite/React/Tailwind + FastAPI
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+# 1. Secrets & kredensial (WAJIB rahasia)
+# ---------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+credentials/
+config.local.*
+*.secret
+
+
+# ---------------------------------------------------------------------
+# 2. Python - bytecode, cache, build artifacts
+# ---------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg
+*.egg-info/
+.eggs/
+wheels/
+share/python-wheels/
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# PEP 582
+__pypackages__/
+
+
+# ---------------------------------------------------------------------
+# 3. Python - virtual environment
+# ---------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+
+# ---------------------------------------------------------------------
+# 4. Testing & coverage
+# ---------------------------------------------------------------------
+.pytest_cache/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+.tox/
+.nox/
+nosetests.xml
+.hypothesis/
+
+
+# ---------------------------------------------------------------------
+# 5. Type checkers & linters
+# ---------------------------------------------------------------------
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+
+# ---------------------------------------------------------------------
+# 6. Notebook (kalau dipakai untuk eksplorasi)
+# ---------------------------------------------------------------------
+.ipynb_checkpoints/
+*.ipynb
+
+
+# ---------------------------------------------------------------------
+# 7. Frontend - Node / Vite / Tailwind (web_dashboard/frontend)
+# ---------------------------------------------------------------------
+node_modules/
+**/node_modules/
+.pnp
+.pnp.js
+
+# Build output
+**/dist/
+**/dist-ssr/
+.vite/
+.parcel-cache/
+
+# Test results (Playwright, dsb.)
+**/test-results/
+**/playwright-report/
+**/blob-report/
+playwright/.cache/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+
+# ---------------------------------------------------------------------
+# 8. Web dashboard - runtime data (BERPOTENSI berisi event live / privat)
+# ---------------------------------------------------------------------
+web_dashboard/backend/data/cases.json
+web_dashboard/backend/data/live_events.json
+web_dashboard/backend/data/*.local.json
+web_dashboard/backend/data/runtime/
+web_dashboard/backend/uploads/
+web_dashboard/backend/tmp/
+
+
+# ---------------------------------------------------------------------
+# 9. Forensic artefak yang sensitif (raw JWT, log mentah, IP nyata)
+# ---------------------------------------------------------------------
+*.jwt
+*.token
+*_raw_jwt.*
+raw_jwt_dump.*
+*_real_ip.*
+*_pii.*
+local_logs/
+private_logs/
+
+
+# ---------------------------------------------------------------------
+# 10. Output framework (model & report)
+# Default: model & gambar report di-track agar reproducible.
+# ---------------------------------------------------------------------
+# Model checkpoint sementara / eksperimen
+models/*.tmp.pkl
+models/experiment_*.pkl
+models/_scratch/
+
+# Reports kerja / draft pribadi
+reports/_scratch/
+reports/draft_*
+reports/*.tmp.md
+
+# Folder draft dokumen teknis pribadi
+report_df/_drafts/
+
+
+# ---------------------------------------------------------------------
+# 11. Logs umum
+# ---------------------------------------------------------------------
+*.log
+logs/
+log/
+
+
+# ---------------------------------------------------------------------
+# 12. IDE / editor
+# ---------------------------------------------------------------------
+.vscode/
+!.vscode/settings.json.example
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.history/
+
+
+# ---------------------------------------------------------------------
+# 13. OS files
+# ---------------------------------------------------------------------
+# Windows
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+
+# ---------------------------------------------------------------------
+# 14. Temp / backup
+# ---------------------------------------------------------------------
+*.bak
+*.tmp
+*.temp
+*.old
+*.orig
+*~
+.tmp/
+tmp/
+temp/
+
+
+# ---------------------------------------------------------------------
+# 15. Database lokal (kalau ada eksperimen kecil)
+# ---------------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.db
+
+
+# ---------------------------------------------------------------------
+# 16. Hal-hal pribadi penulis (catatan, scratch)
+# ---------------------------------------------------------------------
+NOTES.local.md
+TODO.local.md
+scratch/
+playground/
+.private/
+
+# Dataset
+dataset
+
+# docs
+docs_webdashboard
+docs
+report_df
+reports
